@@ -1,0 +1,11 @@
+auralyrics_settings.json
+verci_settings.json
+auralyrics_crash.log
+__pycache__/
+*.pyc
+dist/
+build/
+*.spec
+.venv/
+venv/
+verci_lyrics (*).py
