@@ -1,41 +1,45 @@
-# AuraLyrics
-
-**v5.3 Pro**
+# AuraLyrics v9.0 Ultimate
 
 [English](README.md) · [Türkçe](README.tr.md)
 
-Windows 10 / 11 için ücretsiz ve açık kaynaklı **senkronize masaüstü şarkı sözü** ve **ritme duyarlı ekran kenarı ambiyans ışığı** uygulaması. Spotify, Apple Music ve Windows medya kontrollerinde (SMTC) görünen tüm oynatıcılarla çalışır.
+AuraLyrics, senkronize şarkı sözleri, animasyonlu sahneler ve ritme duyarlı ambiyans ışığı sunan bir Windows masaüstü uygulamasıdır.
 
 ## Özellikler
 
-- **16 Animasyonlu Şarkı Sözü Stili:** `Wall`, `Butter`, `Native Design`, `Codestyle`, `Fisheye`, `Constellation`, `Silk`, `Slot Machine`, `Record`, `Web`, `Ship`, `Visual`, `Fisheye Visual`, `Codestyle Visual`, `Branches`, `Magnetic Rose`.
-- **Serbest Konumlandırma:** **Ekranda Sürükle** modu, X/Y sürgüleri veya hızlı hizalama butonlarıyla (Üst, Orta, Alt, Sol Alt, Sağ Alt) ekranın istediğin noktasına yerleştir.
-- **Ambiyans Kenar Işığı:** Albüm kapağı rengine otomatik uyum sağlar veya 2 özel renk (gradient), kalınlık (20–160 px) ve parlaklık ayarı sunar.
-- **Canlı Ritim Senkronu:** `soundcard` + `numpy` ile Windows WASAPI loopback üzerinden sistem sesine tepki verir (mikrofon kullanmaz).
-- **Tıklama Geçiren Katman:** Oyun oynarken veya çalışırken arkadaki pencerelere kesintisiz tıklayabilirsin.
-- **Akıllı Senkron:** `[offset:ms]` LRC etiketlerini okur, her şarkı için ayrı senkron değerini `auralyrics_settings.json` içinde saklar.
+- Çalan parçayı Windows SMTC üzerinden okur.
+- Senkronize sözleri LRCLIB üzerinden alır, gerektiğinde NetEase kaynağına başvurur.
+- Animasyonlu söz stilleri, albüm ve saydam katman modları, yazı tipi ve parlama ayarları sunar.
+- Ses senkronizasyonu kullanılabildiğinde WASAPI loopback ile sistem sesine tepki verir.
+- Ekran seçimini, tıklama geçiren katmanı ve ayarların saklanmasını destekler. `Ctrl+Shift+O` ile tıklama geçişini açıp kapatabilirsin.
+- Mevcutsa v8 ve v7 ayarlarını taşır.
 
-- **Görünüm ve Dil:** 21 yazı fontundan birini seçebilir, uygulama içinde Türkçe ve İngilizce arasında geçiş yapabilir ve menü tema renklerini özelleştirebilirsin. Tek bir rengi tüm tema öğelerine uygulayabilir veya şarkı sözü rengini bağımsız ayarlayabilirsin.
-- **Akıcı Animasyonlar:** Delta-time animasyonları farklı kare hızlarında tutarlı hareket sağlar.
+## Gereksinimler
 
-## Kurulum
+Windows 10 veya 11 ve Python 3.10 veya üzeri önerilir. Gömülü tarayıcı arayüzü için WebView2 çalışma zamanı gerekir. Söz arama ve harici yazı tipleri için internet bağlantısı gerekir.
 
-```bash
+## Kurulum ve çalıştırma
+
+```powershell
 git clone https://github.com/polatyusuftahayusuf-lab/AuraLyrics.git
 cd AuraLyrics
-pip install -r requirements.txt
-python verci_lyrics.py
+python -m pip install -r requirements.txt
+python auralyrics_v9.py
 ```
 
-## Tek Tıkla `.exe` Oluşturma
+Sözleri görüntülemek için uyumlu bir medya oynatıcıda parça çal. Kullanılabilirlik, oynatıcının Windows medya entegrasyonuna ve söz sağlayıcılarına bağlıdır.
 
-```bash
-pip install pyinstaller
-pyinstaller --onefile --noconsole --name "AuraLyrics" verci_lyrics.py
-```
+## EXE oluşturma
 
-Çıktı dosyası `dist/AuraLyrics.exe` altında oluşur.
+Windows üzerinde `build_exe.bat` dosyasını çalıştır. Betik PyInstaller ve certifi paketlerini kurar veya günceller ve HTML motorunu içeren `dist\AuraLyrics.exe` dosyasını oluşturur.
+
+## Proje dosyaları
+
+- `auralyrics_v9.py` — uygulama ve Windows entegrasyonu
+- `auralyrics_v9_engine.html` — görsel arayüz ve animasyon motoru
+- `requirements.txt` — Python bağımlılıkları
+- `build_exe.bat` — EXE oluşturma betiği
+- `legacy/` — referans için saklanan önceki sürüm kaynak kodu
 
 ## Lisans
 
-Bu proje [MIT Lisansı](LICENSE) altında açık kaynak olarak sunulmaktadır.
+Proje [MIT Lisansı](LICENSE) ile sunulmaktadır.
