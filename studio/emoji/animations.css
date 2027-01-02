@@ -1,0 +1,92 @@
+.word-symbol > svg {
+  display:block;
+  flex:none;
+  width:100%;
+  height:100%;
+  overflow:visible;
+}
+.word-symbol.symbol-strong > svg {
+  filter:drop-shadow(0 .025em .045em #110d2d66);
+}
+.word-symbol :is(.symbol-left,.symbol-right) {
+  transform-box:view-box;
+  transform-origin:50% 70%;
+}
+.word-symbol .symbol-left {clip-path:inset(0 50% 0 0)}
+.word-symbol .symbol-right {clip-path:inset(0 0 0 50%)}
+.word-symbol .ink {fill:#14152c}
+.word-symbol .core {fill:#fff6b7;opacity:.9}
+.word-symbol .shine-mark {stroke:#fff;opacity:.8}
+.word-symbol .shower {stroke:#87eaff}
+.word-symbol .hand {transform-origin:16px 16px}
+.word-symbol :is(.lid,.pupil,.glint,.meter,.flame-tip,.core,.rays) {transform-box:fill-box;transform-origin:center}
+.word-symbol :is(.flame-tip,.core) {transform-origin:50% 95%}
+body:is([data-symbol-mode=mono],[data-performance=night]) .word-symbol .core {fill:currentColor}
+body[data-performance=night] .word-symbol .ink {fill:#050405}
+body:is([data-symbol-mode=mono],[data-performance=night]) .word-symbol .shower {stroke:currentColor}
+body:is([data-symbol-mode=mono],[data-performance=night]) .word-symbol .core {opacity:.52}
+body[data-symbol-mode=hybrid] .stack-row.current .word-symbol {filter:drop-shadow(0 .05em .12em #0d09284a)}
+.word-symbol[data-motion=pulse] {--move:cuePulse;--period:.95s}
+.word-symbol[data-motion=flame] {--move:cueBreathe;--period:.7s}
+.word-symbol[data-motion=flash] {--move:cueFlash;--period:1s}
+.word-symbol[data-motion=shine] {--move:cueShine}
+.word-symbol[data-motion=blink] {--move:cueBreathe}
+.word-symbol[data-motion=meter] {--move:cueBreathe}
+.word-symbol[data-motion=turn] {--move:cueTurn;--period:1.9s}
+.word-symbol[data-motion=tick] {--move:cueRing;--period:1.5s}
+.word-symbol[data-motion=fall] {--move:cueDrift}
+.word-symbol[data-motion=bounce] {--move:cueBounce;--period:.78s}
+.word-symbol[data-motion=split] {--move:cuePulse}
+.word-symbol[data-motion=spin] {--move:cueSpin;--period:2.8s}
+.word-symbol[data-motion=nod] {--move:cueNod}
+.word-symbol[data-motion=drive] {--move:cueDrive}
+.word-symbol[data-motion=ring] {--move:cueRing}
+.word-symbol[data-motion=strike] {--move:cueStrike}
+.word-symbol[data-motion=fly] {--move:cueFly}
+.word-symbol[data-motion=sway] {--move:cueSway}
+.word-symbol[data-motion=float] {--move:cueFloat}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.cues-disabled) .word-symbol.on-cue {
+    animation:var(--move,cueDrift) var(--period,1.18s) ease-in-out infinite;
+    transform-origin:50% 56%;
+  }
+  .on-cue .lid {animation:cueBlink 1.85s ease-in-out infinite}
+  .on-cue .pupil {animation:cueLook 1.95s ease-in-out infinite}
+  .on-cue .tear {animation:cueTear 1.05s ease-out infinite}
+  .on-cue .glint {animation:cueGlint 1.26s ease-in-out infinite}
+  .on-cue .flame-tip {animation:cueFlare .58s ease-in-out infinite alternate}
+  .on-cue .core {animation:cueBreathe .6s ease-in-out infinite alternate}
+  .on-cue .shower {animation:cueRain .57s linear infinite}
+  .on-cue .meter {animation:cueMeter .56s ease-in-out infinite alternate}
+  .on-cue .hand,.on-cue .rays {animation:cueSpin 3.4s linear infinite}
+  .on-cue .symbol-left {animation:cueBreak 1.35s ease-out infinite;--side:-1}
+  .on-cue .symbol-right {animation:cueBreak 1.35s ease-out infinite;--side:1}
+  .on-cue[data-glyph=sleep] svg g {animation:cueDream 1.65s ease-in-out infinite}
+  body[data-symbol-mode=emoji] .on-cue[data-motion=blink]::before {animation:cueBlink 1.85s ease-in-out infinite}
+}
+.cues-paused .word-symbol.on-cue,.cues-paused .on-cue *,.cues-paused .on-cue::before {animation-play-state:paused!important}
+.cues-disabled .word-symbol.on-cue,.cues-disabled .on-cue *,.cues-disabled .on-cue::before {animation:none!important}
+@keyframes cueBlink {0%,9%,23%,100%{transform:scaleY(1)}16%{transform:scaleY(.1)}}
+@keyframes cueLook {0%,100%{transform:none}20%,48%{transform:translateX(9%)}65%,85%{transform:translateX(-9%)}}
+@keyframes cueTear {0%{opacity:.7;transform:translateY(-8%)}35%{opacity:1}95%,100%{transform:translateY(10%);opacity:0}}
+@keyframes cuePulse {14%{transform:scale(1.12)}29%{transform:scale(.98)}43%{transform:scale(1.075)}68%{transform:none}}
+@keyframes cueBounce {22%{transform:translateY(-10%) rotate(7deg)}50%{transform:translateY(3%) scaleY(.95)}72%{transform:translateY(-4%)}}
+@keyframes cueSway {26%{transform:rotate(10deg)}74%{transform:rotate(-8deg)}}
+@keyframes cueDrift {32%{transform:translateY(-6%) scale(1.055)}75%{transform:translateY(2%)}}
+@keyframes cueFloat {30%{transform:translateY(-8%) rotate(-7deg)}75%{transform:translateY(2%) rotate(5deg)}}
+@keyframes cueNod {23%{transform:translateY(4%) scaleY(.93)}44%{transform:translateY(-5%) rotate(5deg)}}
+@keyframes cueDrive {25%{transform:translate(7%,-3%)}65%{transform:translate(-5%,2%)}}
+@keyframes cueFly {40%{transform:translate(8%,-9%) rotate(6deg)}85%{transform:translate(-3%,2%)}}
+@keyframes cueRing {8%,24%{transform:rotate(11deg)}16%,32%{transform:rotate(-11deg)}46%{transform:none}}
+@keyframes cueStrike {14%{transform:scale(.86)}32%{transform:scale(1.1)}60%{transform:none}}
+@keyframes cueFlash {12%,34%{filter:brightness(1.6);transform:scale(1.09) rotate(-6deg)}22%,58%{filter:none;transform:none}}
+@keyframes cueShine {28%{transform:rotate(13deg) scale(1.09);filter:brightness(1.22)}74%{transform:rotate(-5deg)}}
+@keyframes cueGlint {0%,100%{transform:scale(.55) rotate(-22deg);opacity:.5}40%{transform:scale(1.16) rotate(35deg);opacity:1}}
+@keyframes cueFlare {from{transform:skewX(-6deg) scaleY(.9)}to{transform:skewX(6deg) scaleY(1.08)}}
+@keyframes cueBreathe {45%{transform:scale(1.065)}}
+@keyframes cueRain {from{transform:translate(2%,-6%)}to{transform:translate(-5%,11%);opacity:.15}}
+@keyframes cueMeter {from{transform:scaleY(.43)}to{transform:scaleY(1.12)}}
+@keyframes cueSpin {to{transform:rotate(360deg)}}
+@keyframes cueTurn {0%,9%{transform:none}42%,58%{transform:rotate(180deg)}91%,100%{transform:rotate(360deg)}}
+@keyframes cueBreak {32%{transform:translateX(calc(6% * var(--side))) rotate(calc(8deg * var(--side)))}70%{transform:none}}
+@keyframes cueDream {45%{transform:translate(3%,-5%);opacity:.65}}

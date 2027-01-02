@@ -1,0 +1,32 @@
+{
+  "productName": "AuraLyrics",
+  "version": "11.0.0",
+  "identifier": "xyz.auralyrics.studio",
+  "build": {
+    "frontendDist": "assets"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "AuraLyrics v11.0 Studio",
+        "width": 1320,
+        "height": 780,
+        "minWidth": 360,
+        "minHeight": 540,
+        "transparent": true,
+        "backgroundColor": "#00000000",
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": [
+      "icons/icon.ico"
+    ]
+  }
+}

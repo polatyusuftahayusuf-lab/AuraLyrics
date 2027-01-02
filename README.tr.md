@@ -1,45 +1,38 @@
-# AuraLyrics v9.0 Ultimate
+# AuraLyrics Studio
 
-[English](README.md) · [Türkçe](README.tr.md)
+Windows için canlı şarkı sözleri, hareketli tipografi ve albüm renklerine uyum sağlayan ışıklar.
 
-AuraLyrics, senkronize şarkı sözleri, animasyonlu sahneler ve ritme duyarlı ambiyans ışığı sunan bir Windows masaüstü uygulamasıdır.
+[Windows x64 indir](https://github.com/polatyusuftahayusuf-lab/AuraLyrics/releases/download/v11.0.0/AuraLyrics-Rev6-Windows-x64.zip) · [Sürüm notları](https://github.com/polatyusuftahayusuf-lab/AuraLyrics/releases/tag/v11.0.0) · [English](README.md) · [Yapay zekâ ajanıyla kur](INSTALL-WITH-AI.md#türkçe-prompt)
 
-## Özellikler
+![Sahneye uyarlanmış Noto emojileriyle Visual stili](docs/preview.webp)
 
-- Çalan parçayı Windows SMTC üzerinden okur.
-- Senkronize sözleri LRCLIB üzerinden alır, gerektiğinde NetEase kaynağına başvurur.
-- Animasyonlu söz stilleri, albüm ve saydam katman modları, yazı tipi ve parlama ayarları sunar.
-- Ses senkronizasyonu kullanılabildiğinde WASAPI loopback ile sistem sesine tepki verir.
-- Ekran seçimini, tıklama geçiren katmanı ve ayarların saklanmasını destekler. `Ctrl+Shift+O` ile tıklama geçişini açıp kapatabilirsin.
-- Mevcutsa v8 ve v7 ayarlarını taşır.
+## Öne çıkanlar
 
-## Gereksinimler
+- **23 söz stili.** Night, karanlık sahnede kelimelerin yanında simgeler gösterir. Zoom kelimeleri sırayla büyütür. Visual önceki ve sonraki kelimeleri dikey olarak dizer.
+- **Sahneye uyumlu emojiler.** Noto çizimlerini sahnenin renkleriyle, Google’ın özgün renkleriyle veya tek renkte göster. Paket 194 Noto çizimi ve 121 animasyon içerir. Türkçe ve İngilizce kelime eşleştirmesi cihazda yapılır.
+- **Kendi sahneni ayarla.** Galeriyi gizle, albüm kapağını büyüt veya masaüstü aydınlatmasına geç. Stilleri sabitle ve sözlerin zamanını ince ayarla.
+- **Windows oynatıcınla kullan.** Parça bilgileri Windows medya denetimlerinden alınır. Sözler çevrimiçi aranır. Yalnızca satır zamanı olan parçalarda kelime zamanları tahmin edilir.
 
-Windows 10 veya 11 ve Python 3.10 veya üzeri önerilir. Gömülü tarayıcı arayüzü için WebView2 çalışma zamanı gerekir. Söz arama ve harici yazı tipleri için internet bağlantısı gerekir.
+## Hızlı başlangıç
 
-## Kurulum ve çalıştırma
+1. Windows x64 ZIP dosyasını indir ve klasörün tamamını çıkart. Windows 10 veya 11 ve Microsoft Edge WebView2 Runtime gerekir.
+2. **AuraLyrics-v11.exe** dosyasını aç. Parça algılama ve söz araması için **AuraMedia.exe** aynı klasörde kalmalı. Taşınabilir paket Python, Rust veya yapay zekâ modeli gerektirmez.
+3. Spotify gibi uyumlu bir oynatıcıda müzik aç ve bir stil seç. Galeriyi gizlemek için sağ alttaki genişlet düğmesine bas.
+
+Sessiz bir demo için `--preview` kullan. Uygulamayı sistem tepsisinden yeniden açabilir veya kapatabilirsin. Ayarlar EXE dosyalarının yanında saklanır.
+
+## Derleme ve test
+
+Windows için Python 3.12, MSVC hedefli kararlı Rust, Windows SDK içeren Visual Studio C++ Build Tools ve WebView2 kur. Proje klasöründe şu komutları çalıştır.
 
 ```powershell
-git clone https://github.com/polatyusuftahayusuf-lab/AuraLyrics.git
-cd AuraLyrics
-python -m pip install -r requirements.txt
-python auralyrics_v9.py
+python -m venv .venv
+.\build_exe.bat
+.\dist\AuraLyrics-v11.exe --preview
 ```
 
-Sözleri görüntülemek için uyumlu bir medya oynatıcıda parça çal. Kullanılabilirlik, oynatıcının Windows medya entegrasyonuna ve söz sağlayıcılarına bağlıdır.
+Yerel testler için `python -m unittest discover -s tests` ve `node tests/emoji-language.js` komutlarını kullan. Görüntüleme testleri için depoyu yerel sunucuda açıp `tests/render.html` sayfasına git.
 
-## EXE oluşturma
+## Lisans ve katkılar
 
-Windows üzerinde `build_exe.bat` dosyasını çalıştır. Betik PyInstaller ve certifi paketlerini kurar veya günceller ve HTML motorunu içeren `dist\AuraLyrics.exe` dosyasını oluşturur.
-
-## Proje dosyaları
-
-- `auralyrics_v9.py` — uygulama ve Windows entegrasyonu
-- `auralyrics_v9_engine.html` — görsel arayüz ve animasyon motoru
-- `requirements.txt` — Python bağımlılıkları
-- `build_exe.bat` — EXE oluşturma betiği
-- `legacy/` — referans için saklanan önceki sürüm kaynak kodu
-
-## Lisans
-
-Proje [MIT Lisansı](LICENSE) ile sunulmaktadır.
+AuraLyrics [MIT lisanslıdır](LICENSE). [Google Noto Emoji](studio/NOTO-CREDITS.txt) ve [Phosphor Icons](studio/PHOSPHOR-LICENSE.txt) için ayrı lisans bildirimleri pakete dahildir. [Değişiklik geçmişi](CHANGELOG.md)

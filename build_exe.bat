@@ -1,19 +1,33 @@
 @echo off
-title AuraLyrics v9.0 Ultimate - EXE Builder
-echo [1/2] Installing/updating PyInstaller and certifi...
-python -m pip install --upgrade pyinstaller certifi
-if errorlevel 1 (
-    echo [HATA] pip install basarisiz oldu!
-    pause
-    exit /b 1
-)
-echo [2/2] Building standalone AuraLyrics.exe...
-python -m PyInstaller --noconfirm --onefile --windowed --name "AuraLyrics" --collect-data certifi --hidden-import=certifi --add-data "auralyrics_v9_engine.html;." auralyrics_v9.py
-if errorlevel 1 (
-    echo [HATA] EXE olusturulamadi! Yukaridaki hatayi kontrol et.
-    pause
-    exit /b 1
-)
-echo.
-echo [TAMAM] EXE burada: dist\AuraLyrics.exe
-pause
+setlocal
+title AuraLyrics v11 - Tauri + AuraMedia
+pushd "%~dp0" || exit /b 1
+set "PY=python"
+if exist ".venv\Scripts\python.exe" set "PY=.venv\Scripts\python.exe"
+echo [1/4] Checking development dependencies...
+"%PY%" -m pip install -r requirements.txt "pyinstaller>=6.0,<7"
+if errorlevel 1 goto failed
+echo [2/4] Building the Windows media service...
+"%PY%" -m PyInstaller --noconfirm --onefile --console --name AuraMedia --exclude-module webview --collect-data certifi --hidden-import=certifi auralyrics_v10.py
+if errorlevel 1 goto failed
+echo [3/4] Building the Tauri window and embedded interface...
+set "CARGO_TARGET_DIR=%CD%\src-tauri\target"
+cargo build --release --locked --manifest-path src-tauri\Cargo.toml
+if errorlevel 1 goto failed
+echo [4/4] Preparing the portable application...
+copy /Y "src-tauri\target\release\auralyrics.exe" "dist\AuraLyrics-v11.exe" >nul
+if errorlevel 1 goto failed
+copy /Y "LICENSE" "dist\LICENSE.txt" >nul
+if errorlevel 1 goto failed
+copy /Y "studio\PHOSPHOR-LICENSE.txt" "dist\PHOSPHOR-LICENSE.txt" >nul
+if errorlevel 1 goto failed
+echo Keep dist\AuraMedia.exe and dist\AuraLyrics-v11.exe together.
+copy /Y "studio\NOTO-CREDITS.txt" "dist\NOTO-CREDITS.txt" >nul
+if errorlevel 1 goto failed
+popd
+exit /b 0
+
+:failed
+echo Build failed. Check the error above before using the files in dist.
+popd
+exit /b 1

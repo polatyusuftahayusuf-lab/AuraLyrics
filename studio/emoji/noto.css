@@ -1,0 +1,18 @@
+.word-symbol:has(>.noto) {position:relative;isolation:isolate}
+.word-symbol>.noto {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+body[data-symbol-mode=emoji] .word-symbol:has(>.noto)::before {content:none}
+body[data-symbol-mode=emoji] .word-symbol>.noto,
+body[data-symbol-mode=hybrid]:not([data-performance=night]) .word-symbol>.noto {display:block}
+body[data-symbol-mode=hybrid]:not([data-performance=night]) .word-symbol>.noto {
+  filter:url(#sceneInk) drop-shadow(0 .035em .045em #09051744);
+}
+body[data-symbol-mode=emoji] .word-symbol:has(>.noto)>svg,
+body[data-symbol-mode=hybrid]:not([data-performance=night]) .word-symbol:has(>.noto)>svg {
+  visibility:hidden;
+}
+body .word-symbol.on-cue.noto-playing {animation:none!important}
+body[data-symbol-mode=hybrid]:not([data-performance=night]) .word-symbol:has(>.noto) svg *,
+body[data-symbol-mode=emoji] .word-symbol:has(>.noto) svg * {animation:none!important}
+body[data-symbol-mode=hybrid] .stack-row:not(.current) .word-symbol>.noto {filter:grayscale(1) brightness(1.35)}
+body[data-symbol-mode=hybrid] .stack-row.current .word-symbol {filter:none}
+body[data-symbol-mode=hybrid] .stack-row.current .word-symbol:has(>.noto) {width:.98em;height:.98em}

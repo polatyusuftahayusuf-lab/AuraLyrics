@@ -1,3 +1,4 @@
+# Only the Python-only preview and development window use pywebview.
 pywebview>=5.0
 requests>=2.31
 certifi>=2024.2.2

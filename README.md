@@ -1,45 +1,38 @@
-# AuraLyrics v9.0 Ultimate
+# AuraLyrics Studio
 
-[English](README.md) · [Türkçe](README.tr.md)
+Live lyrics, animated typography and album-reactive lighting for Windows.
 
-AuraLyrics is a Windows desktop lyrics visualizer with synchronized lyrics, animated scenes, and beat-reactive ambient lighting.
+[Download Windows x64](https://github.com/polatyusuftahayusuf-lab/AuraLyrics/releases/download/v11.0.0/AuraLyrics-Rev6-Windows-x64.zip) · [Release notes](https://github.com/polatyusuftahayusuf-lab/AuraLyrics/releases/tag/v11.0.0) · [Türkçe](README.tr.md) · [Install with an AI agent](INSTALL-WITH-AI.md)
 
-## Features
+![AuraLyrics Visual style with scene-colored Noto emoji](docs/preview.webp)
 
-- Reads the current track from Windows System Media Transport Controls (SMTC).
-- Fetches synchronized lyrics from LRCLIB with a NetEase fallback.
-- Offers animated lyric styles, album and transparent overlay modes, and customizable typography and glow.
-- Reacts to system audio through WASAPI loopback when audio synchronization is available.
-- Supports monitor selection, click-through overlays, and saved settings. Use `Ctrl+Shift+O` to toggle click-through.
-- Migrates settings from v8 and v7 when available.
+## What you can do
 
-## Requirements
+- **23 lyric styles.** Use Night for a dark stage with inline symbols, Zoom for word-by-word typography, or Visual for a stack of upcoming and previous words.
+- **Emoji that follow the scene.** Choose scene-tinted Noto, Google's original colors, or monochrome. The portable release bundles 194 Noto drawings and 121 animations. Turkish and English word matching runs locally.
+- **Make room for the music.** Expand the stage, display album artwork, or switch to desktop lighting. Pin your favorite styles and fine-tune lyric timing.
+- **Use your Windows media player.** AuraLyrics reads track information through Windows media controls. Lyrics are looked up online. Word timing is estimated when only line timing is available.
 
-Windows 10 or 11 and Python 3.10 or newer are recommended. A WebView2 runtime is needed for the embedded browser interface. Internet access is required for lyric lookup and external fonts.
+## Quick start
 
-## Run from source
+1. Download the Windows x64 ZIP and extract the whole folder. Windows 10 or 11 and Microsoft Edge WebView2 Runtime are required.
+2. Run **AuraLyrics-v11.exe**. Keep **AuraMedia.exe** beside it so track detection and lyric lookup can work. The portable package requires no Python, Rust, or AI model.
+3. Play music in a compatible player such as Spotify and select a style. Select the expand button at the bottom right to hide the gallery.
+
+Launch with `--preview` for a silent demo. The tray menu can reopen or quit the app. Settings are saved beside the executables, so choose a folder you can write to.
+
+## Build and test
+
+On Windows, install Python 3.12, stable Rust for MSVC, the Visual Studio C++ Build Tools with a Windows SDK, and WebView2. From the repository root:
 
 ```powershell
-git clone https://github.com/polatyusuftahayusuf-lab/AuraLyrics.git
-cd AuraLyrics
-python -m pip install -r requirements.txt
-python auralyrics_v9.py
+python -m venv .venv
+.\build_exe.bat
+.\dist\AuraLyrics-v11.exe --preview
 ```
 
-Start playback in a compatible media player to display lyrics. Availability depends on the player's Windows media integration and the lyric providers.
+Run `python -m unittest discover -s tests` and `node tests/emoji-language.js` for the local checks. Serve the repository locally and open `tests/render.html` for the browser checks.
 
-## Build an executable
+## Credits
 
-Run `build_exe.bat` on Windows. It installs or updates PyInstaller and certifi, then builds `dist\AuraLyrics.exe` with the HTML engine included.
-
-## Project files
-
-- `auralyrics_v9.py` — application and Windows integration
-- `auralyrics_v9_engine.html` — visual interface and animation engine
-- `requirements.txt` — Python dependencies
-- `build_exe.bat` — executable build script
-- `legacy/` — previous release source retained for reference
-
-## License
-
-Released under the [MIT License](LICENSE).
+AuraLyrics is [MIT licensed](LICENSE). See the bundled notices for [Noto Emoji by Google](studio/NOTO-CREDITS.txt) and [Phosphor Icons](studio/PHOSPHOR-LICENSE.txt). [Changelog](CHANGELOG.md)

@@ -1,0 +1,59 @@
+/* Every symbol occupies space before the cue, including during playback. */
+.studio.visual-stack .stack-row {font-size:calc(min(6.8vw,8cqh) * var(--lyric-scale));color:rgba(var(--ink-lyric),.82)}
+.studio.visual-stack .stack-row[data-distance="2"] {font-size:calc(min(5.6vw,6.6cqh) * var(--lyric-scale))}
+.studio.visual-stack .stack-row.current {font-size:calc(min(9vw,11.2cqh) * var(--lyric-scale));height:1.25em}
+.studio.visual-stack .stack-row.current>span:first-child {border-radius:.09em;box-shadow:0 .05em .38em rgba(var(--ink-highlight),.24)}
+body[data-symbol-mode=mono] .word-symbol svg g[fill] {fill:currentColor}
+body[data-symbol-mode=mono] .word-symbol {color:inherit}
+body[data-symbol-mode=mono] .stack-row.current .word-symbol {color:rgb(var(--ink-lyric))}
+#symbolMode {font:inherit;background:#292930;color:white;border:1px solid #ffffff30;padding:5px 8px;border-radius:7px}
+.stack-row:not(.current) .word-symbol {color:inherit}
+.stack-row:not(.current) .word-symbol svg g[fill] {fill:currentColor}
+@media (prefers-reduced-motion:reduce){.studio .stack-row {animation:none}}
+.word-symbol {width:.85em;height:.85em;line-height:1;align-self:center;vertical-align:-.075em;letter-spacing:0}
+.word-symbol.symbol-strong {width:.93em;height:.93em}
+.word-unit>span:first-child {min-width:0}
+.word-unit .word-symbol {transform-origin:50% 60%}
+.style-minimal .word-symbol {width:.7em;height:.7em}
+.style-ship-on:not(.visual-stack) .stack-row.current .word-symbol {padding:0;background:none;color:rgb(var(--ink-highlight))}
+.studio .stack-row.current {gap:.13em}
+.stack-row:not(.current) .word-symbol {opacity:.86}
+.ww .word-symbol,.bub-w .word-symbol {margin-inline-start:.12em}
+.wall-line.active .ww,.bubble .bub-w {display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere}
+.bubble .word-symbol {color:#fff}
+body .stack-row {animation:none}
+body:not(.studio).visual-stack .stack-row {font-size:calc(min(7vw,9cqh) * var(--lyric-scale))}
+body:not(.studio).visual-stack .stack-row.current {font-size:calc(min(10vw,14cqh) * var(--lyric-scale));height:1.25em}
+body:not(.studio).visual-stack .stack-row[data-distance="2"] {font-size:calc(min(5vw,6.5cqh) * var(--lyric-scale))}
+body .style-silk .lyric-line {font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-.025em;column-gap:.26em}
+body .style-silk .word-unit:not(.active) {filter:none;opacity:.65}
+body .style-blurwave .word-unit:not(.active) {filter:none;opacity:.6}
+body .style-blurwave .word-unit.highlight {animation:auraWave .46s ease-out}
+@keyframes auraWave {0%{transform:translateY(.06em)}40%{transform:translateY(-.12em)}100%{transform:translateY(-.045em)}}
+.studio .chat-stage {width:min(72vw,820px);max-height:53%;gap:clamp(6px,1.8cqh,18px);padding:4px}
+.studio .bubble {font-size:clamp(16px,min(2.5vw,4.7cqh),40px);max-width:90%;padding:.46em .85em;line-height:1.32;
+  border-radius:1.05em;letter-spacing:-.015em;box-shadow:inset 0 1px #ffffff1c;transition:opacity .22s,transform .22s}
+.studio .bubble.them {background:#292930;border-bottom-left-radius:.3em}
+.studio .bubble.me {background:linear-gradient(165deg,#168aff,#0066df);border-bottom-right-radius:.3em}
+body .bubble.old {animation:none;opacity:.65;transform:none}
+body .bubble.old .bub-w {opacity:1}
+body .bubble .bub-w:not(.lit) {opacity:.72}
+.studio .bubble .bub-w.now {text-shadow:0 0 .45em #fff6}
+.studio .bubble .bub-w {vertical-align:bottom}
+.studio .wall-line.active {column-gap:.23em;row-gap:.08em}
+.studio .word-unit.highlight,.studio .wall-line .ww.now,.studio .bub-w.now {opacity:1;filter:none}
+@media (prefers-reduced-motion:reduce){
+  body .lyric-line .word-unit.highlight,body .chat-stage .bubble {animation:none}
+}
+.bubble .bub-w.now {transform:translateY(-.045em)}
+.studio .depth-stack {height:fit-content;top:46%;bottom:auto;translate:0 -50%;transform-origin:center}
+.studio .depth-stack .ds-word {white-space:nowrap;flex-shrink:0}
+.studio.style-slot-on .depth-stack {width:max-content;left:50%;right:auto;translate:-50% -50%}
+.studio .code-str {max-width:100%;overflow-wrap:anywhere}
+#nodeSymbol {position:absolute;left:0;top:0;z-index:23;pointer-events:none;line-height:0;will-change:transform}
+#nodeSymbol .word-symbol {width:.8em;height:.8em}
+:is(.before-start,.mode-album,.mode-light,.paused-hidden,.lyrics-off,.no-lyrics) #nodeSymbol {display:none}
+@media (max-width:680px){
+  .studio .depth-stack {top:50%}
+  .studio .bubble {font-size:clamp(14px,3.2vw,20px)}
+}

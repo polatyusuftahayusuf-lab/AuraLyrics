@@ -1,0 +1,146 @@
+<!doctype html><meta charset="utf-8">
+<title>AuraLyrics render tests</title>
+<style>body{margin:0;background:#111;color:white;font:14px system-ui}iframe{border:0;width:100%;height:94vh}output{display:block}</style>
+<output>Running…</output>
+<iframe src="../auralyrics_v10_engine.html"></iframe>
+<script>
+const frame=document.querySelector('iframe');
+frame.onload=async()=>{
+  const win=frame.contentWindow, doc=frame.contentDocument;
+  const output=document.querySelector('output');
+  const lines=['Kıyıda sessiz bir an','Yol uzar','Ateş bütün sokakları aydınlatıyor','Yıldızlar usulca iner','Yeniden'].map((text,i)=>({text,t:i*3}));
+  const fail=[];
+  let position=0;
+  const wait=async ms=>{
+    // Render the requested cue even when the browser throttles background tabs.
+    win.updateLyricsFrame(position,win.performance.now()/1000);
+    await new Promise(resolve=>setTimeout(resolve,ms));
+  };
+  function push(pos){
+    position=pos;
+    win.auraAPI.updateState({title:'Test',artist:'Aura',player:'Test',pos,isPlaying:false,duration:15,trackOffset:0,lyricStatus:'ready'});
+  }
+  win.auraAPI.loadSettings({globalOffset:0,blur:28,smartIcons:true});
+  win.auraAPI.setLyrics(lines);
+  for(const style of ['wall','silk','elastic','blurwave','ship','kinetic']){
+    win.auraAPI.loadSettings({style});
+    for(const pos of [6.01,8.99,7.5]){
+      push(pos);
+      await wait(350);
+      const sel=style==='wall'?'.wall-line.active .ww':['kinetic','ship'].includes(style)?'.stack-row.current':'#lyricLine .word-unit';
+      const words=Array.from(doc.querySelectorAll(sel));
+      const active=words.find(el=>el.matches('.now,.highlight,.current'));
+      if(!active || +getComputedStyle(active).opacity<.7 || /blur\([1-9]/.test(getComputedStyle(active).filter)) fail.push(style+' visibility at '+pos);
+      if(words.some((el,i)=>{if(!i)return false;const a=words[i-1].getBoundingClientRect(),b=el.getBoundingClientRect();return Math.abs(a.top-b.top)<a.height*.5&&a.right>=b.left}))fail.push(style+' spacing at '+pos);
+    }
+  }
+  if(win.getIconEntryForWord('start')||win.getIconEntryForWord('FIRE')?.key!=='fire'||win.getIconEntryForWord('IŞIK')?.key!=='sparkles')fail.push('emoji');
+  const groups={
+    '#lyricLine':['butter','elastic','silk','blurwave','minimal','cinema','record','rose'],
+    '#shipWall':['ship','kinetic'],'.wall-line.active':['wall'],'.bubble':['imessage'],
+    '#dsCur':['slot','depthstack','fisheye','fisheye_visual'],
+    '.code-line':['codestyle','codestyle_visual'],'#nodeSymbol':['branches','web','constellation']
+  };
+  win.auraAPI.setLyrics([{text:'Kalbim gece ateş',t:0}]);
+  push(.05);
+  for(const [selector,styles] of Object.entries(groups)) for(const style of styles){
+    for(const enabled of [true,false]){
+      win.auraAPI.loadSettings({style,smartIcons:enabled});
+      await wait(enabled?130:15);
+      const icons=doc.querySelectorAll(selector+' .word-symbol');
+      if(!enabled){if(icons.length)fail.push(style+' toggle');continue;}
+      const active=doc.querySelector(selector+' .word-symbol.on-cue');
+      if(!active)fail.push(style+' active motion');
+      const expected=['#nodeSymbol','#dsCur','.code-line'].includes(selector)?1:3;
+      if(icons.length!==expected)fail.push(style+' count '+icons.length);
+      for(const icon of icons){
+        const rect=icon.getBoundingClientRect();
+        if(!icon.querySelector('svg') || !rect.width || rect.left<0 || rect.right>innerWidth ||
+           rect.top<0 || rect.bottom>frame.clientHeight || getComputedStyle(icon).visibility!=='visible')
+          fail.push(style+' alignment');
+      }
+    }
+  }
+  win.auraAPI.loadSettings({smartIcons:true,style:'kinetic'});
+  win.auraAPI.setLyrics([{text:'Kalbimsin şehirde yağmurda',t:0,words:['Kalbimsin','şehirde','yağmurda'],wtimes:[0,.16,.29]}]);
+  for(const [pos,text] of [[.31,'yağmurda'],[.19,'şehirde'],[.01,'Kalbimsin']]){
+    push(pos);
+    await wait(40);
+    const row=doc.querySelector('.stack-row.current');
+    if(row?.textContent!==text || !row.querySelector('.word-symbol'))fail.push('seek '+text);
+  }
+  win.auraAPI.setLyrics([{text:'Kalbim gece ateş',t:0}]);
+  push(1.5);
+  await wait(50);
+  doc.getElementById('source').click();
+  if(doc.getElementById('statusPanel').hidden||!doc.getElementById('statusSymbols').textContent.includes('1 / 1'))fail.push('status panel');
+  doc.getElementById('source').click();
+  doc.getElementById('symbolQuick').click();
+  await wait(50);
+  if(doc.querySelector('.stack-row .word-symbol'))fail.push('quick off');
+  doc.getElementById('symbolQuick').click();
+  await wait(50);
+  if(!doc.querySelector('.stack-row .word-symbol'))fail.push('quick on');
+  const mode=doc.getElementById('symbolMode'),original=mode.value;
+  for(const value of ['emoji','mono','hybrid',original]){
+    mode.value=value;
+    mode.dispatchEvent(new win.Event('change'));
+    const symbol=doc.querySelector('.stack-row.current .word-symbol');
+    const img=symbol.querySelector('.noto');
+    const css=getComputedStyle(img);
+    if((css.display==='none')!==(value==='mono')||(css.filter.includes('sceneInk')!==(value==='hybrid')))fail.push('mode '+value);
+  }
+  win.auraAPI.setLyrics(lines);
+  win.auraAPI.loadSettings({style:'imessage'});
+  push(3.1);await wait(80);
+  const prior=doc.querySelector('.bubble:last-child');
+  push(6.1);await wait(80);
+  if(prior!==doc.querySelector('.bubble:nth-last-child(2)')||!prior?.classList.contains('old'))fail.push('chat continuity');
+  push(3.1);await wait(80);
+  if(prior!==doc.querySelector('.bubble:last-child')||prior?.classList.contains('old'))fail.push('chat seek');
+  const sample=['Gece','seni','çok','özledim'];
+  win.auraAPI.setLyrics([{text:sample.join(' '),words:sample,t:0,wtimes:[0,.3,.6,.9]}]);
+  for(const style of ['night','zoom']){
+    win.auraAPI.loadSettings({style,smartIcons:true});
+    for(const [time,index] of [[.01,0],[.31,1],[.95,3],[.62,2],[.05,0]]){
+      push(time);await wait(55);
+      const rows=Array.from(doc.querySelectorAll('#phrases .phrase'));
+      const current=rows.at(-1)?.lastElementChild;
+      if(current?.textContent!==sample[index]||!current?.offsetWidth)fail.push(style+' timing '+index);
+      if(rows.some(r=>r.offsetWidth>r.parentElement.offsetWidth+1))fail.push(style+' overflow');
+      if(style==='night'&&index===0&&!current?.firstElementChild?.matches('.word-symbol'))fail.push('night prefix');
+      if(style==='zoom'&&rows.length!==Math.min(3,index+1))fail.push('zoom depth');
+    }
+    win.auraAPI.loadSettings({smartIcons:false});
+    await wait(75);
+    if(doc.querySelector('#phrases .word-symbol'))fail.push(style+' symbols off');
+  }
+  win.auraAPI.loadSettings({style:'night',smartIcons:true});
+  for(const [text,expected] of [['Kalbim senin aklında','heart user brain'],['kaybettim uykumu','x-circle sleep'],['hedef zaman','target hourglass']]){
+    win.auraAPI.setLyrics([{text,t:0}]);push(3);await wait(65);
+    const glyphs=Array.from(doc.querySelectorAll('#phrases [data-glyph]'));
+    if(glyphs.map(el=>el.dataset.glyph).join(' ')!==expected)fail.push('glyphs '+text);
+    for(const el of glyphs){
+      if(el.parentNode.firstChild!==el||el.offsetWidth<=0||el.querySelector('linearGradient'))fail.push('glyph placement');
+    }
+  }
+  win.auraAPI.loadSettings({style:'kinetic',smartIcons:true,heroEmoji:true});
+  win.auraAPI.setLyrics([{text:'Göz yaşlarımı',t:0,words:['Göz','yaşlarımı'],wtimes:[0,.45]}]);
+  push(.03);await wait(85);
+  const eye=doc.querySelector('.stack-row.current .on-cue');
+  if(!eye?.querySelector('.pupil'))fail.push('eye artwork');
+  if(eye&&!win.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const animations=()=>eye.getAnimations({subtree:true});
+    const img=eye.querySelector('img.noto');
+    if(!img.src.endsWith('1f441.svg')||!img.naturalWidth||animations().some(a=>a.playState!=='paused'))fail.push('pause');
+    win.AuraSymbols.pause(false);await wait(150);
+    if(!img.src.endsWith('1f441.webp')||!img.naturalWidth)fail.push('resume');
+    win.AuraSymbols.enable(false);await wait(30);
+    if(animations().length||!img.src.endsWith('.svg'))fail.push('motion off');
+    win.AuraSymbols.enable(true);win.AuraSymbols.pause(true);
+  }
+  push(.55);await wait(80);
+  if(!doc.querySelector('.stack-row.current .on-cue .tear'))fail.push('tear cue');
+  output.innerText=fail.length?'FAIL '+fail.join(', '):'PASS · 23 styles, symbol modes, Night glyphs, eye, tear, pause, resume, motion off';
+};
+</script>

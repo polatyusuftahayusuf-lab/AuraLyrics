@@ -1,0 +1,17 @@
+[package]
+name = "auralyrics"
+version = "11.0.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+serde_json = "1"
+rfd = { version = "0.18", default-features = false }
+base64 = "0.22"
+
+[profile.release]
+opt-level = 2
+strip = true

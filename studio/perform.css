@@ -1,0 +1,59 @@
+#performance {display:none;position:absolute;inset:0;z-index:26;pointer-events:none;overflow:hidden;
+  --tone:color-mix(in srgb,rgb(var(--accent-r),var(--accent-g),var(--accent-b)) 63%,#ff747e);
+  background:#020102;color:var(--tone);font-family:Inter,"Segoe UI",sans-serif}
+body:is(.mode-focus,.mode-transparent):is([data-performance=night],[data-performance=zoom]) #performance {display:block}
+body:is([data-performance=night],[data-performance=zoom]) :is(#styleBadge,#modClock,#modCoverChip,#modTrackTitle,#modTrackArtist){display:none!important}
+body:is(.lyrics-off,.no-lyrics,.paused-hidden,.before-start) #phrases {visibility:hidden}
+body.mode-transparent #performance {background:none}
+#performanceClock {position:absolute;inset:9% 0 auto;display:grid;justify-items:center;color:#bab0a4;line-height:1.02}
+#performanceClock small {font-size:2.2cqh;font-weight:650}
+#performanceClock strong {font-size:12cqh;letter-spacing:-.065em;font-weight:740}
+#performanceTitle {position:absolute;inset:auto 15% 6%;font-size:1.38cqh;font-weight:600;text-align:center;color:#ded3c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.studio #performanceClock {top:17%}
+.studio #performanceClock strong {font-size:9cqh}
+.studio #performanceTitle {display:none}
+#phrases {position:absolute;left:10%;width:80%;top:54%;height:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.65cqh}
+.studio #phrases {top:51%}
+#phrases .phrase {display:flex;align-items:center;justify-content:center;gap:.23em;white-space:nowrap;width:max-content;
+  flex:none;font-size:calc(min(6.25cqw,10.1cqh) * var(--lyric-scale));font-weight:710;letter-spacing:-.055em;line-height:1.09}
+#phrases .spoken {display:inline-flex;align-items:center;gap:.12em;transform-origin:left center}
+#phrases .word-symbol {color:inherit;width:1em;height:1em;opacity:.88}
+#phrases .phrase[data-age="1"] {opacity:.65;font-size:calc(min(5.6cqw,8.9cqh) * var(--lyric-scale))}
+@property --night-angle {syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes night-edge {to{--night-angle:360deg}}
+body[data-performance=night]:not(.mode-transparent) #performance::before {
+  content:"";position:absolute;inset:0;padding:clamp(2px,.62cqh,8px);
+  background:repeating-conic-gradient(from var(--night-angle),transparent 0deg 23deg,var(--tone) 86deg,#ffabc1 108deg,var(--tone) 117deg,transparent 180deg);
+  mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);mask-composite:exclude;
+  animation:night-edge 12s linear infinite}
+body.mode-focus:is([data-performance=night],[data-performance=zoom]) #rimLayer {display:none!important}
+body[data-performance=night]:is(.effects-off,:has(#rimLayer.hidden)) #performance::before {display:none}
+body[data-performance=night]:has(#rimLayer.anim-static) #performance::before {animation:none}
+body[data-performance=night] #phrases .phrase {font-weight:650;letter-spacing:-.043em}
+body[data-performance=night] #phrases .word-symbol {width:1.02em;height:1.02em;opacity:.9;transform-origin:50% 65%}
+body[data-performance=night] #phrases .night-symbol {width:.98em;height:.98em}
+body[data-performance=night] #phrases [data-glyph=brain] {width:1.34em}
+body[data-performance=night] #phrases [data-glyph=hourglass] {width:.77em}
+#phrases .night-symbol svg {overflow:visible}
+#phrases .spoken:has([data-glyph=sleep]) {gap:.16em}
+body[data-symbol-mode=emoji] #phrases .night-symbol {width:1em}
+#phrases .phrase:has([data-glyph=sleep])[data-age="0"]:not(:first-child) {margin-top:.09em}
+body[data-performance=night] #performance {--tone:color-mix(in srgb,rgb(var(--accent-r),var(--accent-g),var(--accent-b)) 42%,#fb8982)}
+body[data-performance=zoom] #performance {background:radial-gradient(ellipse at 48% 85%,#11114eaa,transparent 60%),
+  radial-gradient(ellipse at 5% 4%,#fc4360,transparent 51%),radial-gradient(ellipse at 94% 12%,#ff006d,transparent 52%),#2e2a98;color:white}
+body[data-performance=zoom] #performance::before {content:"";position:absolute;inset:-7%;background:var(--zoom-art) center 55%/cover;filter:blur(3.8cqh) saturate(1.7);opacity:.54}
+body[data-performance=zoom] :is(#performanceClock,#performanceTitle){display:none}
+body[data-performance=zoom] #phrases {top:54%;gap:0}
+body[data-performance=zoom] #phrases .phrase {font-weight:820;font-size:calc(min(13cqw,21cqh) * var(--lyric-scale));text-shadow:0 0 .22em #ffe3d345;line-height:1.05}
+body[data-performance=zoom] #phrases .phrase[data-age="1"] {font-size:calc(min(6.7cqw,10cqh) * var(--lyric-scale));opacity:.74}
+body[data-performance=zoom] #phrases .phrase[data-age="2"] {font-size:calc(min(4cqw,6cqh) * var(--lyric-scale));opacity:.38}
+body[data-performance=zoom].mode-transparent #performance {background:transparent}
+body[data-performance=zoom].mode-transparent #performance::before {display:none}
+#tiles .thumb:has(.nightDemo) {background:black;box-shadow:inset 0 0 0 2px #eb5277}
+#tiles .thumb:has(.zoomDemo) {background:radial-gradient(ellipse at top left,#ef355f,transparent 62%),linear-gradient(45deg,#161949,#473fb0,#dc0056)}
+#tiles .thumb:has(.nightDemo,.zoomDemo)::before,#tiles .thumb:has(.nightDemo,.zoomDemo)::after {display:none}
+#tiles .nightDemo {color:#ff757f;font-size:9cqw}
+#tiles .nightDemo small {display:block;color:#b8b1a8;margin-bottom:4cqw;font-size:8cqw}
+#tiles .zoomDemo {font-size:17cqw}
+@media(prefers-reduced-motion:reduce){body[data-performance=night] #performance::before{animation:none!important}}
+@media(max-width:680px){.studio #performanceClock{top:27%}.studio #performanceClock strong{font-size:6cqh}.studio #phrases{top:52%}}
